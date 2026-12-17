@@ -1,0 +1,25 @@
+THINKFIELD STUDIO — GOOGLE SHEETS ENQUIRY CONNECTION
+
+Contact details already added to the website:
+WhatsApp / mobile: +91 8220954275
+Email: santhoshk77855@gmail.com
+
+CONNECT YOUR GOOGLE SHEET (one-time setup)
+1. Create a new Google Sheet in the Google account where you want to receive enquiries.
+2. In that Sheet, choose Extensions > Apps Script.
+3. Open google-apps-script.gs from this website folder, copy all its code and paste it into Code.gs. Save.
+4. In Apps Script choose Deploy > New deployment. Select Web app.
+5. Set Execute as: Me. Set Who has access: Anyone. Click Deploy and complete Google's authorization.
+6. Copy the Web app URL. It should begin https://script.google.com/macros/s/ and end /exec.
+7. Open script.js in this website folder. Find GOOGLE_SHEETS_WEB_APP_URL and replace PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE with the URL, keeping the quote marks.
+8. Save, upload/re-publish the website, then submit one test enquiry. A tab named Website Enquiries will be created automatically with columns for timestamp, name, mobile, email, service, project details and source.
+
+IMPORTANT
+- Google Sheets cannot receive website form submissions until you complete steps 1–7 and publish the updated website. I cannot access or authorize your Google account from here.
+- The form uses the Apps Script web app URL you deploy. Keep the deployment URL private to your website setup.
+- Test with your own details first.
+- If the endpoint has not been configured yet, the form opens WhatsApp with the enquiry pre-filled instead.
+
+
+WEBSITE CONNECTION STATUS
+The provided deployed Web App URL has been added to script.js. The website sends fields named name, mobile, email, service, and message. The Apps Script receiver must use those same field names (mobile, not phone). After uploading this updated website, submit a test enquiry and confirm that a new row appears in the Enquiries tab. Because the browser uses no-cors mode, it cannot read the Apps Script response; check the Sheet itself to verify receipt.
