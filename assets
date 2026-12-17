@@ -1,1 +1,28 @@
 
+$source = "W:\WEB DEVELOPMENT\Thinkfieldstudio.website\thinkfield-studio-website\assets"
+$repo = "$env:USERPROFILE\Thinkfield-studio"
+
+if (!(Test-Path $source)) {
+    Write-Host "ERROR: Source assets folder not found!"
+    exit
+}
+
+if (!(Test-Path "$repo\.git")) {
+    git clone https://github.com/santhoshk77855-stack/Thinkfield-studio.git $repo
+    if ($LASTEXITCODE -ne 0) { exit }
+}
+
+New-Item -ItemType Directory -Force -Path "$repo\assets" | Out-Null
+
+Copy-Item "$source\*" "$repo\assets\" -Force
+
+Set-Location $repo
+git add assets
+git commit -m "Upload website images to assets"
+git push origin main
+
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "SUCCESS! Images uploaded to GitHub assets folder."
+} else {
+    Write-Host "Upload failed. Check GitHub authentication and error message."
+}
